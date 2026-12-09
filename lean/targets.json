@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-134708-173E-GaiserZavhorodkoOffDiagonalRadoValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers \\(k,\\ell\\), let \\(L_k\\) and \\(U_\\ell\\) be the equations\n\\[L_k:\\quad \\sum_{i=1}^{k}x_i=x_{k+1},\\qquad U_\\ell:\\quad \\sum_{i=1}^{\\ell}\\frac{1}{y_i}=\\frac{1}{y_{\\ell+1}}.\\]\nLet \\(f(L_k,U_\\ell)\\) be the least positive integer \\(n\\), if it exists, such that every coloring of \\(\\{1,\\ldots,n\\}\\) with red and blue has an all-red solution to \\(L_k\\) or an all-blue solution to \\(U_\\ell\\). The variables in either equation may repeat.\n\nIs it true that for every pair of integers \\(k>\\ell\\ge3\\) there is an integer \\(h\\) with \\(1\\le h\\le\\ell\\) such that\n\\[f(L_k,U_\\ell)=k\\ell(\\ell-h+1)?\\]",
+          "title": "Possible values of the off-diagonal Rado number (Gaiser–Zavhorodko, Open Problem 5.2)",
+          "value": "For every \\(k>\\ell\\ge3\\), the proposed formula places \\(f(L_k,U_\\ell)\\) among the first \\(\\ell\\) positive multiples of \\(k\\ell\\)."
+        },
+        "zh": {
+          "statement": "对正整数 \\(k,\\ell\\)，分别用 \\(L_k\\) 和 \\(U_\\ell\\) 表示下列方程。\n\\[L_k:\\quad \\sum_{i=1}^{k}x_i=x_{k+1},\\qquad U_\\ell:\\quad \\sum_{i=1}^{\\ell}\\frac{1}{y_i}=\\frac{1}{y_{\\ell+1}}.\\]\n若存在正整数 \\(n\\)，使得对 \\(\\{1,\\ldots,n\\}\\) 的每一种红蓝染色，都存在一个各项均为红色的 \\(L_k\\) 的解，或一个各项均为蓝色的 \\(U_\\ell\\) 的解，则记最小的这样的 \\(n\\) 为 \\(f(L_k,U_\\ell)\\)。两条方程都允许解中数值重复。\n\n是否对每一对满足 \\(k>\\ell\\ge3\\) 的整数 \\(k,\\ell\\)，都存在整数 \\(h\\) 满足 \\(1\\le h\\le\\ell\\)，使得\n\\[f(L_k,U_\\ell)=k\\ell(\\ell-h+1)\\,?\\]",
+          "title": "非对角拉多数的可能取值（Gaiser–Zavhorodko，开放问题 5.2）",
+          "value": "这一公式断言，对每一对 \\(k>\\ell\\ge3\\)，\\(f(L_k,U_\\ell)\\) 都属于 \\(k\\ell\\) 的前 \\(\\ell\\) 个正整数倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collier Gaiser",
+          "Mykyta Zavhorodko"
+        ],
+        "locator": "arXiv:2612.02949v1, Open Problem 5.2, printed p. 16, extracted text lines 987–988.",
+        "path": "README.md",
+        "prior_credit": "Gaiser and Zavhorodko prove existence for \\(k,\\ell\\ge2\\) in Theorem 2.6. Theorem 3.3 proves \\(f(L_k,U_\\ell)=k\\ell^2\\) for each fixed \\(\\ell\\ge2\\) and all sufficiently large \\(k\\), giving \\(h=1\\) in that range of Problem 5.2. For \\(\\ell=2\\), the proof covers \\(k\\ge10\\) and Table 2 gives the values for \\(2\\le k\\le9\\). The paragraph immediately before Problem 5.2 on printed p. 16 reports preliminary computations supporting the proposed formula. Open Problem 5.1 on the same page asks whether \\(f(L_k,U_\\ell)\\le(k+1)\\ell\\) for fixed \\(k\\) and all sufficiently large \\(\\ell\\).",
+        "revision": "b02b015e5984ef3da142649d56a12c7664b2b810",
+        "sha256": "68efba4f97eb8a2aa0503089347ec3afe0b11df90610eca27d01e92f3972b4ba"
+      },
+      "state": "preparing",
+      "target_digest": "d70b8d46866b0bfd924ba573fac62d64491ef285d4511406c240d157728c6aff"
+    }
+  }
 }
