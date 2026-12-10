@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All entries of a solution lie in \\(\\{1,\\ldots,n\\}\\). A coloring is any function from that interval to the two colors.",
+      "id": "interval-and-colorings",
+      "lean_fragment": "let interval (n : ℕ) : Type := {x : ℕ // 1 ≤ x ∧ x ≤ n}\n  let forcesSolution (k ℓ n : ℕ) : Prop :=\n    ∀ color : interval n → Bool,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers \\(k,\\ell\\), let \\(L_k\\) and \\(U_\\ell\\) be the equations\n\\[L_k:\\quad \\sum_{i=1}^{k}x_i=x_{k+1},\\qquad U_\\ell:\\quad \\sum_{i=1}^{\\ell}\\frac{1}{y_i}=\\frac{1}{y_{\\ell+1}}.\\]\nLet \\(f(L_k,U_\\ell)\\) be the least positive integer \\(n\\), if it exists, such that every coloring of \\(\\{1,\\ldots,n\\}\\) with red and blue has an all-red solution to \\(L_k\\) or an all-blue solution to \\(U_\\ell\\). The variables in either equation may repeat.",
+      "id": "equations-and-color-assignment",
+      "lean_fragment": "(∃ (x : Fin k → interval n) (y : interval n),\n        (∀ i, color (x i) = true) ∧\n        color y = true ∧\n        (∑ i, (x i).val) = y.val) ∨\n      (∃ (x : Fin ℓ → interval n) (y : interval n),\n        (∀ i, color (x i) = false) ∧\n        color y = false ∧\n        (∑ i, (1 : ℚ) / ((x i).val : ℚ)) = (1 : ℚ) / (y.val : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(f(L_k,U_\\ell)\\) be the least positive integer \\(n\\), if it exists, such that every coloring of \\(\\{1,\\ldots,n\\}\\) with red and blue has an all-red solution to \\(L_k\\) or an all-blue solution to \\(U_\\ell\\).",
+      "id": "least-positive-endpoint",
+      "lean_fragment": "IsLeast {n : ℕ | 1 ≤ n ∧ forcesSolution k ℓ n} (k * ℓ * (ℓ - h + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every pair of integers \\(k>\\ell\\ge3\\) there is an integer \\(h\\) with \\(1\\le h\\le\\ell\\) such that",
+      "id": "parameter-range",
+      "lean_fragment": "∀ k ℓ : ℕ, 3 ≤ ℓ → ℓ < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every pair of integers \\(k>\\ell\\ge3\\) there is an integer \\(h\\) with \\(1\\le h\\le\\ell\\) such that\n\\[f(L_k,U_\\ell)=k\\ell(\\ell-h+1)?\\]",
+      "id": "bounded-witness-and-value",
+      "lean_fragment": "∃ h : ℕ, 1 ≤ h ∧ h ≤ ℓ ∧\n      IsLeast {n : ℕ | 1 ≤ n ∧ forcesSolution k ℓ n} (k * ℓ * (ℓ - h + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b02b015e5984ef3da142649d56a12c7664b2b810",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition asks for the complete affirmative statement. Its endpoint must force a red Lₖ or a blue Uℓ solution in every coloring and must be least among positive endpoints with this property.",
+      "credit": "Collier Gaiser and Mykyta Zavhorodko pose Open Problem 5.2 in arXiv:2612.02949v1, p. 16. Their Theorem 2.6 proves existence and their Theorem 3.3 gives the proposed value with h = 1 for each fixed ℓ ≥ 3 and sufficiently large k.",
+      "motivation": "The authors’ preliminary computations suggest that for k > ℓ ≥ 3 the off-diagonal Rado number belongs to a short list of multiples of kℓ. Open Problem 5.2 asks whether that pattern holds for every such pair.",
+      "statement": "For positive integers \\(k,\\ell\\), let \\(L_k\\) and \\(U_\\ell\\) be the equations\n\\[L_k:\\quad \\sum_{i=1}^{k}x_i=x_{k+1},\\qquad U_\\ell:\\quad \\sum_{i=1}^{\\ell}\\frac{1}{y_i}=\\frac{1}{y_{\\ell+1}}.\\]\nLet \\(f(L_k,U_\\ell)\\) be the least positive integer \\(n\\), if it exists, such that every coloring of \\(\\{1,\\ldots,n\\}\\) with red and blue has an all-red solution to \\(L_k\\) or an all-blue solution to \\(U_\\ell\\). The variables in either equation may repeat.\n\nIs it true that for every pair of integers \\(k>\\ell\\ge3\\) there is an integer \\(h\\) with \\(1\\le h\\le\\ell\\) such that\n\\[f(L_k,U_\\ell)=k\\ell(\\ell-h+1)?\\]",
+      "title": "Possible values of the off-diagonal Rado number (Gaiser–Zavhorodko, Open Problem 5.2)"
+    },
+    "zh": {
+      "contribution": "冻结命题固定原问题的肯定方向。每一对参数都须给出允许的 h，使其对应端点的每种染色都有红色 Lₖ 解或蓝色 Uℓ 解，并证明该端点具有最小性。",
+      "credit": "Collier Gaiser 与 Mykyta Zavhorodko 在 arXiv:2612.02949v1 印刷第 16 页提出开放问题 5.2。两位作者在定理 2.6 证明拉多数存在，并在定理 3.3 给出固定 ℓ 后 k 充分大时 h = 1 的结果。",
+      "motivation": "作者的初步计算表明，满足 k > ℓ ≥ 3 的非对角拉多数可能总落在 kℓ 的前 ℓ 个正整数倍中。开放问题 5.2 询问这一规律是否对每一对参数都成立。",
+      "statement": "对正整数 \\(k,\\ell\\)，分别用 \\(L_k\\) 和 \\(U_\\ell\\) 表示下列方程。\n\\[L_k:\\quad \\sum_{i=1}^{k}x_i=x_{k+1},\\qquad U_\\ell:\\quad \\sum_{i=1}^{\\ell}\\frac{1}{y_i}=\\frac{1}{y_{\\ell+1}}.\\]\n若存在正整数 \\(n\\)，使得对 \\(\\{1,\\ldots,n\\}\\) 的每一种红蓝染色，都存在一个各项均为红色的 \\(L_k\\) 的解，或一个各项均为蓝色的 \\(U_\\ell\\) 的解，则记最小的这样的 \\(n\\) 为 \\(f(L_k,U_\\ell)\\)。两条方程都允许解中数值重复。\n\n是否对每一对满足 \\(k>\\ell\\ge3\\) 的整数 \\(k,\\ell\\)，都存在整数 \\(h\\) 满足 \\(1\\le h\\le\\ell\\)，使得\n\\[f(L_k,U_\\ell)=k\\ell(\\ell-h+1)\\,?\\]",
+      "title": "非对角拉多数的可能取值（Gaiser–Zavhorodko，开放问题 5.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-134708-173E-GaiserZavhorodkoOffDiagonalRadoValues",
+  "review_scope": {
+    "boundary_cases": "The first admissible pair is k = 4, ℓ = 3. Both witness bounds are inclusive. The positive endpoint excludes n = 0, and the strict order excludes k = ℓ.",
+    "correspondence": {
+      "conclusion": "For each admissible pair, a natural h in the inclusive interval [1,ℓ] must make the stated product the least positive forcing endpoint.",
+      "correspondence": "The interval subtype and Bool encode the domain and all colorings. The two Fin-indexed branches give the required tuple lengths, equations and colors. IsLeast binds the product to both attainment and minimality.",
+      "definitions": "The frozen README’s original statement and assumptions agree with the abstract and §1 on both equations, the two prescribed colors, repeated variables and the least positive forcing endpoint.",
+      "hypotheses": "Lean uses natural parameters with 3 ≤ ℓ and ℓ < k. This is exactly the range in the question, where the paper’s natural numbers start at 1.",
+      "reviewer": "site-review-7PJEwMMRuhuVcWWUWhKz-hZ_eupFu0K17l5FHJ5yv5w",
+      "scope": "The target fixes the affirmative content of Open Problem 5.2 over all admissible pairs. Theorem 3.3 covers an eventual range at each fixed ℓ. Open Problem 5.1 asks a separate eventual upper-bound question with k fixed.",
+      "source_statement": "Open Problem 5.2 on printed p. 16, lines 987–988, asks whether every pair k > ℓ ≥ 3 admits h in [1,ℓ] with f(Lₖ,Uℓ) = kℓ(ℓ − h + 1)."
+    },
+    "dependencies": "The target imports Mathlib and defines the interval and forcing predicate locally. The paper’s Theorem 2.6 provides prior existence, Theorem 3.3 provides the eventual exact value, and Table 1 records small instances.",
+    "domains": "Parameters, witnesses, interval entries and endpoints are integers in the indicated positive ranges. The red equation is an integer sum and the unit-fraction equation uses exact rational reciprocals.",
+    "nonvacuity": "Admissible pairs exist and every positive interval has colorings, including both constant colorings. Each chosen witness must give an endpoint that belongs to the forcing set and is least in it.",
+    "preparer": "site-publication-b02b015e5984ef3da142649d56a12c7664b2b810",
+    "reviewer": "site-review-7PJEwMMRuhuVcWWUWhKz-hZ_eupFu0K17l5FHJ5yv5w",
+    "source_sha256": "68efba4f97eb8a2aa0503089347ec3afe0b11df90610eca27d01e92f3972b4ba",
+    "target_digest": "d70b8d46866b0bfd924ba573fac62d64491ef285d4511406c240d157728c6aff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collier Gaiser",
+      "Mykyta Zavhorodko"
+    ],
+    "locator": "arXiv:2612.02949v1, Open Problem 5.2, printed p. 16, extracted text lines 987–988.",
+    "path": "README.md",
+    "prior_credit": "Gaiser and Zavhorodko prove existence for \\(k,\\ell\\ge2\\) in Theorem 2.6. Theorem 3.3 proves \\(f(L_k,U_\\ell)=k\\ell^2\\) for each fixed \\(\\ell\\ge2\\) and all sufficiently large \\(k\\), giving \\(h=1\\) in that range of Problem 5.2. For \\(\\ell=2\\), the proof covers \\(k\\ge10\\) and Table 2 gives the values for \\(2\\le k\\le9\\). The paragraph immediately before Problem 5.2 on printed p. 16 reports preliminary computations supporting the proposed formula. Open Problem 5.1 on the same page asks whether \\(f(L_k,U_\\ell)\\le(k+1)\\ell\\) for fixed \\(k\\) and all sufficiently large \\(\\ell\\).",
+    "revision": "b02b015e5984ef3da142649d56a12c7664b2b810",
+    "sha256": "68efba4f97eb8a2aa0503089347ec3afe0b11df90610eca27d01e92f3972b4ba"
+  },
+  "source_digest": "68efba4f97eb8a2aa0503089347ec3afe0b11df90610eca27d01e92f3972b4ba",
+  "sources": {
+    "README.md": {
+      "sha256": "68efba4f97eb8a2aa0503089347ec3afe0b11df90610eca27d01e92f3972b4ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Gaiser–Zavhorodko, Open Problem 5.2. A true color is red and a false color is blue. -/\ndef wishpool_target_prop : Prop :=\n  let interval (n : ℕ) : Type := {x : ℕ // 1 ≤ x ∧ x ≤ n}\n  let forcesSolution (k ℓ n : ℕ) : Prop :=\n    ∀ color : interval n → Bool,\n      (∃ (x : Fin k → interval n) (y : interval n),\n        (∀ i, color (x i) = true) ∧\n        color y = true ∧\n        (∑ i, (x i).val) = y.val) ∨\n      (∃ (x : Fin ℓ → interval n) (y : interval n),\n        (∀ i, color (x i) = false) ∧\n        color y = false ∧\n        (∑ i, (1 : ℚ) / ((x i).val : ℚ)) = (1 : ℚ) / (y.val : ℚ))\n  ∀ k ℓ : ℕ, 3 ≤ ℓ → ℓ < k →\n    ∃ h : ℕ, 1 ≤ h ∧ h ≤ ℓ ∧\n      IsLeast {n : ℕ | 1 ≤ n ∧ forcesSolution k ℓ n} (k * ℓ * (ℓ - h + 1))\n",
+    "state": "preparing",
+    "target_digest": "d70b8d46866b0bfd924ba573fac62d64491ef285d4511406c240d157728c6aff"
+  },
+  "target_id": "proposition"
+}

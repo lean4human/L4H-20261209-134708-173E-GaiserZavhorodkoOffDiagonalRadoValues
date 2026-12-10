@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both 1 and n belong to the interval when n is positive. The positive-endpoint condition in IsLeast excludes n = 0.",
+      "clause": "interval-and-colorings",
+      "conclusion": "Every such function must admit a solution in at least one of the two equation-and-color branches.",
+      "definitions": "The natural-number subtype is the inclusive interval [1,n]. Bool has exactly the two values assigned to red and blue.",
+      "dependencies": "Natural-number order, subtypes and Bool give the interval and all its colorings directly. There is no premise about existence of a suitable coloring.",
+      "hypotheses": "Each entry, including an equation’s right-hand entry, belongs to the same positive interval, and a coloring can be any function on that domain.",
+      "nonvacuity": "For each positive n the interval contains 1, and the two constant functions are among the colorings that the target must handle.",
+      "quantifiers": "For each endpoint tested by forcesSolution, every coloring of the entire interval is quantified before either solution is chosen.",
+      "scope_and_credit": "The interval and coloring convention comes from Gaiser and Zavhorodko’s abstract and §1, with the same convention applied in Open Problem 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated values, including constant left-entry tuples, are allowed. All denominators are at least 1, so each rational reciprocal is defined in the paper’s sense.",
+      "clause": "equations-and-color-assignment",
+      "conclusion": "The disjunction is satisfied by an all-red solution to Lₖ or an all-blue solution to Uℓ. The equation order follows the ordered pair defining f.",
+      "definitions": "The red identity is the natural sum of k entries equal to the right entry. The blue identity sums ℓ rational reciprocals and equates them to the right reciprocal.",
+      "dependencies": "Finite sums implement the displayed equations. Exact rational arithmetic expresses the unit-fraction identity on positive integer entries.",
+      "hypotheses": "Membership in interval n bounds all chosen entries. The color conditions include every left entry and the right entry. Either Fin-indexed function may repeat values.",
+      "nonvacuity": "An all-red coloring leaves the blue branch unavailable and has to meet the red condition. An all-blue coloring has to meet the blue condition.",
+      "quantifiers": "For each coloring, one branch existentially chooses k left entries and one right entry, and the other chooses ℓ left entries and one right entry.",
+      "scope_and_credit": "Both equations, the allowance of repetition and the red/blue assignment are from the abstract and §1, lines 13–18, 28–44 and 68–71.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero endpoint is excluded from the set. At n = 1 an all-red coloring defeats the forcing condition because k is at least 4.",
+      "clause": "least-positive-endpoint",
+      "conclusion": "The formula must attain the forcing property and be at most every positive forcing endpoint. Thus every smaller positive endpoint fails to force a solution.",
+      "definitions": "The candidate set consists of natural endpoints satisfying both positivity and forcesSolution. The least element of this set is the paper’s f(Lₖ,Uℓ).",
+      "dependencies": "Mathlib IsLeast combines membership with a lower bound. Theorem 2.6 supplies paper context for existence throughout the range, and the Lean statement expresses attainment itself.",
+      "hypotheses": "Candidate endpoints are required to be positive. The predicate at each endpoint uses the same ordered pair Lₖ, Uℓ and its prescribed colors.",
+      "nonvacuity": "Membership in IsLeast requires a forcing endpoint explicitly, so the universal comparison over an empty set cannot make the target hold.",
+      "quantifiers": "IsLeast verifies membership of the given endpoint and compares it against every positive n that satisfies the coloring condition.",
+      "scope_and_credit": "The least positive endpoint is defined in §1, lines 68–71. The authors establish its existence for k, ℓ ≥ 2 in Theorem 2.6, printed p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ℓ = 3 and k = ℓ + 1 are in scope. The hypotheses exclude ℓ = 2, k = ℓ, and k < ℓ.",
+      "clause": "parameter-range",
+      "conclusion": "Each admissible ordered pair must satisfy the witness-and-least-value condition. Both parameters can grow without an eventual threshold premise.",
+      "definitions": "The source takes ℕ to be the positive integers. The Lean naturals subject to 3 ≤ ℓ and ℓ < k describe the same pairs as the source.",
+      "dependencies": "Natural-number comparison expresses the source inequalities. The target takes no assumption on k beyond its strict comparison with ℓ.",
+      "hypotheses": "The inequalities enforce ℓ ≥ 3 and k > ℓ, so k is at least 4. They express the source’s exclusion of 1 and 2 from both parameters.",
+      "nonvacuity": "The pair k = 4 and ℓ = 3 satisfies both hypotheses. For every ℓ ≥ 3 the pair k = ℓ + 1 is subject to the claim.",
+      "quantifiers": "The two parameters are universally quantified before either the numerical witness or the colorings enter the statement.",
+      "scope_and_credit": "The range belongs to the authors’ Open Problem 5.2, printed p. 16, lines 984–988. Remark 3.4 and Table 2 cover the separate boundary ℓ = 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking h = 1 gives kℓ² and taking h = ℓ gives kℓ. Both values remain in the candidate range and each requires the same least-element test.",
+      "clause": "bounded-witness-and-value",
+      "conclusion": "The least forcing endpoint must equal kℓ(ℓ − h + 1), one of the first ℓ positive multiples of kℓ. The target states the affirmative answer to the paper’s question.",
+      "definitions": "The two inequalities on h express the inclusive interval [1,ℓ]. Because h ≤ ℓ, natural subtraction in ℓ − h + 1 gives the integer expression in the paper.",
+      "dependencies": "IsLeast carries the endpoint obligations, and the inequalities on h ensure the arithmetic agrees with positive integers. Theorem 3.3 establishes the h = 1 case for sufficiently large k at fixed ℓ.",
+      "hypotheses": "The witnesses are positive integers bounded by ℓ, and the formula is required only at pairs satisfying the original strict order and lower bound.",
+      "nonvacuity": "The bounds on h admit at least one positive witness for every pair, but choosing one still requires proving both its forcing property and its minimality.",
+      "quantifiers": "There is an h for every admissible pair k, ℓ. It may vary with the pair and is fixed for all colorings involved in its endpoint claim.",
+      "scope_and_credit": "The formula and its parameter range are due to Gaiser and Zavhorodko in Open Problem 5.2. Their preceding paragraph reports preliminary computations and Table 1 supplies three in-range examples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cfa20eb55f9c898718790d4e9b901613f1a43162b556c348de61c8c962f9e648",
+  "repository": "lean4human/L4H-20261209-134708-173E-GaiserZavhorodkoOffDiagonalRadoValues",
+  "reviewer_operation": "site-review-7PJEwMMRuhuVcWWUWhKz-hZ_eupFu0K17l5FHJ5yv5w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract and §1 define the positive interval, unrestricted two-colorings, both equations with repeated variables, their color assignment and the least positive endpoint. Open Problem 5.2 at printed p. 16, lines 987–988, adds precisely the universal ordered-pair domain and the bounded per-pair witness for the stated value. The five audited README excerpts and Target fragments cover those requirements, including membership and minimality at the proposed endpoint. Theorems 2.6 and 3.3, the computations and the neighboring Open Problem 5.1 supply context at their stated scopes.",
+  "source_digest": "68efba4f97eb8a2aa0503089347ec3afe0b11df90610eca27d01e92f3972b4ba",
+  "target_id": "proposition"
+}
