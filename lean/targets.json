@@ -24,6 +24,30 @@
           "value": "这一公式断言，对每一对 \\(k>\\ell\\ge3\\)，\\(f(L_k,U_\\ell)\\) 都属于 \\(k\\ell\\) 的前 \\(\\ell\\) 个正整数倍。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible pair is k = 4, ℓ = 3. Both witness bounds are inclusive. The positive endpoint excludes n = 0, and the strict order excludes k = ℓ.",
+        "correspondence": {
+          "conclusion": "For each admissible pair, a natural h in the inclusive interval [1,ℓ] must make the stated product the least positive forcing endpoint.",
+          "correspondence": "The interval subtype and Bool encode the domain and all colorings. The two Fin-indexed branches give the required tuple lengths, equations and colors. IsLeast binds the product to both attainment and minimality.",
+          "definitions": "The frozen README’s original statement and assumptions agree with the abstract and §1 on both equations, the two prescribed colors, repeated variables and the least positive forcing endpoint.",
+          "hypotheses": "Lean uses natural parameters with 3 ≤ ℓ and ℓ < k. This is exactly the range in the question, where the paper’s natural numbers start at 1.",
+          "reviewer": "site-review-7PJEwMMRuhuVcWWUWhKz-hZ_eupFu0K17l5FHJ5yv5w",
+          "scope": "The target fixes the affirmative content of Open Problem 5.2 over all admissible pairs. Theorem 3.3 covers an eventual range at each fixed ℓ. Open Problem 5.1 asks a separate eventual upper-bound question with k fixed.",
+          "source_statement": "Open Problem 5.2 on printed p. 16, lines 987–988, asks whether every pair k > ℓ ≥ 3 admits h in [1,ℓ] with f(Lₖ,Uℓ) = kℓ(ℓ − h + 1)."
+        },
+        "dependencies": "The target imports Mathlib and defines the interval and forcing predicate locally. The paper’s Theorem 2.6 provides prior existence, Theorem 3.3 provides the eventual exact value, and Table 1 records small instances.",
+        "domains": "Parameters, witnesses, interval entries and endpoints are integers in the indicated positive ranges. The red equation is an integer sum and the unit-fraction equation uses exact rational reciprocals.",
+        "evidence": {
+          "audit_sha256": "8469e031d09555993e4ccf4342c2e571c96ba6ca2acc9fed3add1afae4587b75",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cfa20eb55f9c898718790d4e9b901613f1a43162b556c348de61c8c962f9e648"
+        },
+        "nonvacuity": "Admissible pairs exist and every positive interval has colorings, including both constant colorings. Each chosen witness must give an endpoint that belongs to the forcing set and is least in it.",
+        "preparer": "site-publication-b02b015e5984ef3da142649d56a12c7664b2b810",
+        "reviewer": "site-review-7PJEwMMRuhuVcWWUWhKz-hZ_eupFu0K17l5FHJ5yv5w",
+        "source_sha256": "68efba4f97eb8a2aa0503089347ec3afe0b11df90610eca27d01e92f3972b4ba",
+        "target_digest": "d70b8d46866b0bfd924ba573fac62d64491ef285d4511406c240d157728c6aff"
+      },
       "source": {
         "authors": [
           "Collier Gaiser",
@@ -35,7 +59,7 @@
         "revision": "b02b015e5984ef3da142649d56a12c7664b2b810",
         "sha256": "68efba4f97eb8a2aa0503089347ec3afe0b11df90610eca27d01e92f3972b4ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d70b8d46866b0bfd924ba573fac62d64491ef285d4511406c240d157728c6aff"
     }
   }
